@@ -1695,3 +1695,15 @@ nav {
   background-size:2767.568% 2075.676%;
   background-position:39.43% 93.046%;
 }
+
+/* Freight income. Keep the command targets fixed as the rates change. */
+.industry #supplies [data-stock] {display:grid;grid-template-columns:auto 1fr auto;gap:.15cqw .3cqw;width:6.4cqw;margin:0;padding:.25cqw 0;align-items:center;white-space:nowrap}
+.industry #supplies [data-stock=minerals] {width:9.3cqw}
+.industry #supplies [data-stock] span {line-height:1.24cqw}
+.industry #supplies [data-stock] section {display:flex;grid-column:1/-1;align-items:baseline;color:#e8f2ef;font:700 1cqw/1.2 Arial;font-variant-numeric:tabular-nums}
+.industry #supplies [data-stock] small {font:.77cqw Arial;color:#bac9cf;text-transform:none}
+.industry #supplies [data-stock] svg {width:3.1cqw;min-width:0;height:1cqw;margin-left:auto;color:var(--ore);align-self:center}
+.industry #supplies [data-stock=minerals] svg {width:4.5cqw}
+.industry #supplies [data-stock]:is(.falling,.raided) :is(strong,svg) {color:#ff917b}
+.industry #supplies [data-stock].raided {background:linear-gradient(0deg,#c138253d,transparent);box-shadow:inset 0 -2px #ff7860;color:#ffad96}
+#stores small {letter-spacing:normal;text-transform:none;font-size:.85cqw}
