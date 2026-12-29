@@ -987,6 +987,9 @@ progress {
   overflow: auto;
   font: 16px Georgia;
 }
+:root {
+  --foundry: url(art/foundry.png);
+}
 #lobby:before {
   content: '';
   position: fixed;
@@ -994,7 +997,7 @@ progress {
   background:
     linear-gradient(90deg, #071421 0%, #091828f5 20%, #0b162774 46%, transparent 72%),
     linear-gradient(0deg, #081626a6, transparent 42%),
-    url(art/foundry.png) center / cover;
+    var(--foundry) center / cover;
 }
 #lobby:after {
   content: '';
@@ -1174,7 +1177,9 @@ progress {
 #loading {
   z-index: 20;
   text-align: center;
-  padding-top: 45vh;
+  padding-top: 84vh;
+  background: linear-gradient(transparent 48%, #071421eb 94%), var(--foundry) center / cover;
+  text-shadow: 0 2px 5px #000;
   font-size: 3vmin;
 }
 #lesson {
