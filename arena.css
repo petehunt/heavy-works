@@ -1624,3 +1624,56 @@ nav {
 .industry .face.burner {inset:0;width:100%;transform:none;mask:none;background-position:39.2857% 93.27%}
 .industry #swapSeat {background:#153849;color:#ffdc90;border:1px solid #587887;font:bold .88cqw Arial;white-space:nowrap;padding:.43cqw .65cqw}
 .industry #swapSeat:hover {background:#23546b}
+
+#lobby #watchTrailer {
+  position: fixed;
+  bottom: 5vmin;
+  right: 5vmin;
+  display: flex;
+  align-items: center;
+  gap: .8em;
+  padding: .55em 1.15em .55em .65em;
+  background: #091825ed;
+  font-size: clamp(15px,2.1vmin,24px);
+}
+#watchTrailer span {
+  display: grid;
+  place-items: center;
+  padding-left: .16em;
+  width: 2.25em;
+  height: 2.25em;
+  border-radius: 50%;
+  color: #112332;
+  background: #f5bf62;
+  font: 700 .84em Arial;
+}
+#watchTrailer small { color: #dbc595; font: 600 .76em Arial; }
+#lobby:has(#home[hidden]) #watchTrailer { display: none; }
+#cinema {
+  background: #050c13;
+  color: #fff0ca;
+  border: 1px solid #bf9959;
+  padding: 0;
+  width: min(94vw, 153vh, 1600px);
+  max-height: 96vh;
+  overflow: visible;
+}
+#cinema::backdrop { background: #02080ef2; }
+#cinema video { display: block; width: 100%; aspect-ratio: 16/9; }
+#exitCinema {
+  position: absolute;
+  top: .4em;
+  right: .4em;
+  z-index: 1;
+  padding: 0;
+  background: #091623d9;
+  border: 1px solid #dfbd7b;
+  color: #fff1cc;
+  width: 36px;
+  height: 36px;
+  font: 25px/1 Arial;
+}
+#trailerLink { position: absolute; top: 45%; left: 10%; color: #ffda86; }
+@media (max-aspect-ratio:1/1) {
+  #lobby #watchTrailer { position: relative; inset: auto; margin: 0 8vw 6vh; }
+}

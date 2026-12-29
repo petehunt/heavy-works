@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heavy Works — Iron Frontier</title>
-<link rel="stylesheet" href="arena.css">
+<link rel="stylesheet" href="arena.css?v=60e385a32d57">
 <section id="lobby">
 <div id="home">
 <div class="eyebrow">◆ &nbsp; INDUSTRIAL WARFARE &nbsp; ◆</div>
@@ -15,6 +15,7 @@
 <button id="manual">Field guide</button>
 </div>
 </div>
+<button id="watchTrailer"><span aria-hidden="true">▶</span> Watch trailer <small>0:37</small></button>
 <section id="setup" hidden>
 <div class="eyebrow">HEAVY WORKS &nbsp; / &nbsp; SKIRMISH</div>
 <h2>Choose a battlefield</h2>
@@ -80,5 +81,10 @@
 <p><b>Give orders.</b> Click or drag to select. Shift adds units. Double-click a unit to select its type on screen. F2 selects your army, G ground troops and W aircraft. Right-click open ground to move, an enemy to attack or a crossing to capture. A then click to attack along a route. Shift queues orders. Ctrl + a number saves troops or a building to a group. Shift + a number adds units. Press the number to recall, twice to center. R sets or clears a rally. T toggles a group advance for subsequent moves. Faster units wait for slower ones until contact or the final approach. Attacks on specific targets and retreats always use full speed. S stops. Space pauses. Hold Q or E to orbit, tap for 15°, or drag horizontally with the middle mouse button. Shift + Q/E or the rotation buttons snap to the next 45° view. Rotation requires WebGL 2. L shows local deliveries. Scroll to zoom, right-drag or use arrows to pan. F returns home. C centers your selection. M shows the full map. Click to zoom in or press M again to return. Esc cancels the current mode. Click A, B or C above to look there or right-click to send your selection. Drag the minimap to look around or right-click it to order your selection.</p>
 <p>Light units arrive in four seconds, heavies in seven. An empty company builds at double speed until its first unit deploys. Hover over a portrait for its specialty. You can issue orders while paused.</p>
 </dialog>
+<dialog id="cinema" aria-label="Heavy Works launch trailer">
+<button id="exitCinema" aria-label="Close trailer">×</button>
+<video id="trailer" controls playsinline preload="none" aria-label="Heavy Works • Iron Frontier"></video>
+<a id="trailerLink" hidden>Open the trailer in a new tab</a>
+</dialog>
 <audio id="soundtrack" src="brass.m4a" preload="auto"></audio>
-<script src="game.js"></script>
+<script src="game.js?v=d0d2ee8d41e8"></script>
