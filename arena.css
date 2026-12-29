@@ -1621,7 +1621,7 @@ nav {
 .industry #commandDeck #supportDeck button {background:#ead3aa}
 .industry .face.specialist {inset:0;width:100%;transform:none;mask:none;background-position:39.4366% var(--row);background-size:7200% 5400%}
 
-.industry .face.burner {inset:0;width:100%;transform:none;mask:none;background-position:39.2857% 93.27%}
+.industry .face.burner {inset:0;width:100%;transform:none;mask:none}
 .industry #swapSeat {background:#153849;color:#ffdc90;border:1px solid #587887;font:bold .88cqw Arial;white-space:nowrap;padding:.43cqw .65cqw}
 .industry #swapSeat:hover {background:#23546b}
 
@@ -1690,3 +1690,8 @@ nav {
 #warTable button.secured{opacity:1;background:#20463e;border-color:#629e89}
 #warTable button:enabled:hover{background:#366077}
 #economics{white-space:pre-line;font:1cqw/1.6 Arial;color:#f8da9e;margin:1cqw 0}
+/* Center the complete Firebat on column 9, row 16 of the 24×18 vehicle sheet. */
+.industry .face.burner {
+  background-size:2767.568% 2075.676%;
+  background-position:39.43% 93.046%;
+}
