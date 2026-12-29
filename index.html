@@ -1,14 +1,14 @@
 <!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heavy Works — Iron Frontier</title>
-<link rel="stylesheet" href="arena.css?v=33ebe92d3f87">
+<link rel="stylesheet" href="arena.css?v=a9e33f2fe5b0">
 <section id="lobby">
 <div id="home">
 <div class="eyebrow">◆ &nbsp; INDUSTRIAL WARFARE &nbsp; ◆</div>
 <h1>HEAVY<br><span>WORKS</span></h1>
 <div class="menuActions">
 <button id="continueGame" hidden>Resume</button>
-<button id="frontier">Iron Frontier · 1v1</button>
+<button id="frontier">Iron Frontier · 1v1 / 3v3</button>
 <button id="campaign">Campaign · The Iron Road</button>
 <button id="sandbox">Test range · Both sides</button>
 <button id="skirmish">Classic · Bridges</button>
@@ -19,13 +19,14 @@
 <button id="watchTrailer"><span aria-hidden="true">▶</span> Watch trailer <small>0:34</small></button>
 <section id="setup" hidden>
 <div class="eyebrow">HEAVY WORKS &nbsp; / &nbsp; SKIRMISH</div>
+<div id="warFormat" hidden><button id="soloWar">1 v 1</button><button id="teamWar">3 v 3</button></div>
 <h2>Choose a battlefield</h2>
 <div id="fields" role="group" aria-label="Battlefield">
 <button data-map="calder"></button><button data-map="narrows"></button><button data-map="frost"></button>
 </div>
 <div id="regions" role="group" aria-label="Iron Frontier maps" hidden></div>
-<div id="variation" hidden><label>Map seed <input type="number" id="seed" min="0" max="999999" step="1" required></label><button id="roll">Shuffle</button><span>Same seed, same deposits. Oil stays in the center.</span></div>
-<div class="format"><button data-size="1v1">1 v 1</button><button data-size="3v3">3 v 3</button><span id="opposition"></span></div>
+<div id="variation" hidden><label>Map seed <input type="number" id="seed" min="0" max="999999" step="1" required></label><button id="roll">Shuffle</button><span id="teamHint" hidden>Click a slot to invite a human. Share vision. Destroy all three enemy HQs.</span><span>Same seed, same deposits. Oil stays in the center.</span></div>
+<div id="teamSlots" hidden></div><div class="format"><button data-size="1v1">1 v 1</button><button data-size="3v3">3 v 3</button><span id="opposition"></span></div>
 <p>Only A, B and C score. Each bridge held by ground troops earns 1 point per second. Reach 180 or lead at five minutes.</p>
 <div class="actions"><button id="back">‹ &nbsp; Back</button><button id="launch">Deploy &nbsp; ▸</button></div>
 </section>
@@ -89,4 +90,4 @@
 </dialog>
 <audio id="soundtrack" src="brass.m4a" preload="auto"></audio>
 <dialog id="operations"><button id="leaveTable" aria-label="Close campaign">×</button><small>CAMPAIGN &nbsp; / &nbsp; SAVED ON THIS DEVICE</small><h2 id="campaignTitle"></h2><div id="campaignBrief"></div><div id="warTable"></div><strong id="supplyGrant"></strong> <button id="newCampaign" hidden>Start a new campaign</button></dialog>
-<script src="game.js?v=c7afb3d95a30"></script>
+<script src="game.js?v=f634afa2b27d"></script>

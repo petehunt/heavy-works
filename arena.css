@@ -1712,3 +1712,20 @@ nav {
 .industry #supplies [data-stock]:is(.falling,.raided) :is(strong,svg) {color:#ff917b}
 .industry #supplies [data-stock].raided {background:linear-gradient(0deg,#c138253d,transparent);box-shadow:inset 0 -2px #ff7860;color:#ffad96}
 #stores small {letter-spacing:normal;text-transform:none;font-size:.85cqw}
+
+#warFormat{float:right;display:flex;gap:.6vmin}
+#warFormat button,#teamSlots button{background:#0c1d2c;border:1px solid #506175;color:#e0ebef;padding:.85vmin 2vmin;font:bold 1.85vmin Arial;cursor:pointer;text-transform:capitalize}
+#warFormat button[aria-pressed=true],#teamSlots button[aria-pressed=true]{color:#152437;background:#f5d28a;border-color:#fff1b8}
+#teamSlots button:disabled{cursor:default;opacity:1}
+#teamSlots button:hover,#warFormat button:hover{border-color:#fff5cd}
+#teamSlots>div{display:grid;grid-template-columns:12% repeat(3,1fr);gap:1vmin;align-items:center;margin:.7vmin 0}
+#teamSlots strong{font:bold 1.9vmin Georgia;color:#87dfff}
+#teamSlots>div+div strong{color:#ff9980}
+#setup.teamSetup{padding:2.7vmin 3.8vmin;margin:2vh auto}
+.teamSetup #regions button div{height:15vmin}
+.teamSetup #variation{margin:1.4vmin 0}
+.teamSetup .actions{margin-top:1.3vmin}
+#table .invites{max-height:46vh;overflow:auto}
+#table .invites label{display:flex;align-items:center;justify-content:space-between;gap:1em;font:bold 16px Arial;margin:.6em 0}
+#table .invites input{min-width:0;width:min(34vw,320px);background:#0b1c2b;color:#fff;padding:10px;border:1px solid #93794a}
+#table .invites button{cursor:pointer;background:#ffdc92;color:#162638;border:0;padding:10px}
