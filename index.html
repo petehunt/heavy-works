@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heavy Works — Iron Frontier</title>
-<link rel="stylesheet" href="arena.css?v=60e385a32d57">
+<link rel="stylesheet" href="arena.css?v=093f2dd28d35">
 <section id="lobby">
 <div id="home">
 <div class="eyebrow">◆ &nbsp; INDUSTRIAL WARFARE &nbsp; ◆</div>
@@ -9,6 +9,7 @@
 <div class="menuActions">
 <button id="continueGame" hidden>Resume</button>
 <button id="frontier">Iron Frontier · 1v1</button>
+<button id="campaign">Campaign · The Iron Road</button>
 <button id="sandbox">Test range · Both sides</button>
 <button id="skirmish">Classic · Bridges</button>
 <button id="tutorial">Classic tutorial</button>
@@ -45,7 +46,7 @@
 <aside id="lesson" hidden><small></small><b></b><p></p><button id="graduate" hidden>Play skirmish ▸</button></aside>
 <span id="groups"></span>
 <div id="message">Surveying Calder Basin…</div>
-<section id="end" hidden><small>CALDER FALLS</small><h1></h1><p id="result"></p><button id="again">Play again</button> <button id="exitMatch">Main menu</button></section>
+<section id="end" hidden><small>CALDER FALLS</small><h1></h1><p id="result"></p><div id="economics"></div><button hidden id="nextOperation"></button><button id="again">Play again</button> <button id="exitMatch">Main menu</button></section>
 </div>
 <footer>
 <section id="company"><div class="caption"><b id="command"></b><span id="health"></span></div><div id="roster"></div><div id="manifest"><button id="load" title="Choose cargo for the next departure">Freight</button><small id="delivery"></small></div></section>
@@ -87,4 +88,5 @@
 <a id="trailerLink" hidden>Open the trailer in a new tab</a>
 </dialog>
 <audio id="soundtrack" src="brass.m4a" preload="auto"></audio>
-<script src="game.js?v=9ca40b6ed5bb"></script>
+<dialog id="operations"><button id="leaveTable" aria-label="Close campaign">×</button><small>CAMPAIGN &nbsp; / &nbsp; SAVED ON THIS DEVICE</small><h2 id="campaignTitle"></h2><div id="campaignBrief"></div><div id="warTable"></div><strong id="supplyGrant"></strong> <button id="newCampaign" hidden>Start a new campaign</button></dialog>
+<script src="game.js?v=3f9a9dc08b9b"></script>

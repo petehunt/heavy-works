@@ -1677,3 +1677,16 @@ nav {
 @media (max-aspect-ratio:1/1) {
   #lobby #watchTrailer { position: relative; inset: auto; margin: 0 8vw 6vh; }
 }
+
+#operations{max-width:94vw;width:760px;background:linear-gradient(130deg,#1d3547,#0c1925);border:1px solid #c6a363;color:#f0e1c3;font:clamp(14px,1.65vmin,19px)/1.45 Georgia}
+#operations small,#supplyGrant{color:#f4c572;letter-spacing:.09em}
+#operations h2{font-size:2.2em;margin:.35em 0}
+#leaveTable{float:right;font-size:1.4em}
+#warTable{display:grid;grid-template-columns:1fr 1fr;gap:.7em;margin:1.25em 0}
+#warTable button{display:grid;gap:.3em;text-align:left;padding:1em;white-space:normal;line-height:1.45;color:#ffe2aa;border:1px solid #caa161;background:#254557}
+#warTable strong{font:bold 1.4em Georgia}
+#warTable span{color:#d5e3ea;font:1em/1.4 Arial}
+#warTable button:disabled{opacity:.57;border-color:#85949d}
+#warTable button.secured{opacity:1;background:#20463e;border-color:#629e89}
+#warTable button:enabled:hover{background:#366077}
+#economics{white-space:pre-line;font:1cqw/1.6 Arial;color:#f8da9e;margin:1cqw 0}
