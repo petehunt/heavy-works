@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heavy Works — Iron Frontier</title>
-<link rel="stylesheet" href="arena.css?v=5ed10d4ec908">
+<link rel="stylesheet" href="arena.css?v=d23514b8ac6d">
 <section id="lobby">
 <div id="home">
 <div class="eyebrow">◆ &nbsp; INDUSTRIAL WARFARE &nbsp; ◆</div>
@@ -11,8 +11,6 @@
 <button id="frontier">Iron Frontier · 1v1 / 3v3</button>
 <button id="campaign">Campaign · The Iron Road</button>
 <button id="sandbox">Test range · Both sides</button>
-<button id="skirmish">Classic · Bridges</button>
-<button id="tutorial">Classic tutorial</button>
 <button id="manual">Field guide</button>
 </div>
 </div>
@@ -20,15 +18,11 @@
 <button id="watchTrailer"><span aria-hidden="true">▶</span> Watch trailer <small>0:34</small></button>
 <section id="setup" hidden>
 <div class="eyebrow">HEAVY WORKS &nbsp; / &nbsp; SKIRMISH</div>
-<div id="warFormat" hidden><button id="soloWar">1 v 1</button><button id="teamWar">3 v 3</button></div>
+<div id="warFormat"><button id="soloWar">1 v 1</button><button id="teamWar">3 v 3</button></div>
 <h2>Choose a battlefield</h2>
-<div id="fields" role="group" aria-label="Battlefield">
-<button data-map="calder"></button><button data-map="narrows"></button><button data-map="frost"></button>
-</div>
-<div id="regions" role="group" aria-label="Iron Frontier maps" hidden></div>
-<div id="variation" hidden><label>Map seed <input type="number" id="seed" min="0" max="999999" step="1" required></label><button id="roll">Shuffle</button><span id="teamHint" hidden>Click a slot to invite a human. Share vision. Destroy all three enemy HQs.</span><span>Same seed, same deposits. Oil stays in the center.</span></div>
-<div id="teamSlots" hidden></div><div class="format"><button data-size="1v1">1 v 1</button><button data-size="3v3">3 v 3</button><span id="opposition"></span></div>
-<p>Only A, B and C score. Each bridge held by ground troops earns 1 point per second. Reach 180 or lead at five minutes.</p>
+<div id="regions" role="group" aria-label="Iron Frontier maps"></div>
+<div id="variation"><label>CPU difficulty <select id="difficulty"><option value="easy">Easy</option><option value="normal" selected>Normal</option><option value="hard">Hard</option></select></label><label>Map seed <input type="number" id="seed" min="0" max="999999" step="1" required></label><button id="roll">Shuffle</button><span id="teamHint" hidden>Click a slot to switch CPU or human.</span><span></span></div>
+<div id="teamSlots" hidden></div>
 <div class="actions"><button id="back">‹ &nbsp; Back</button><button id="launch">Deploy &nbsp; ▸</button></div>
 </section>
 </section>
@@ -45,7 +39,6 @@
 </header>
 <div class="board"><canvas width="1774" height="887"></canvas>
 <aside id="briefing" hidden><strong></strong><span></span></aside>
-<aside id="lesson" hidden><small></small><b></b><p></p><button id="graduate" hidden>Play skirmish ▸</button></aside>
 <span id="groups"></span>
 <div id="message">Surveying Calder Basin…</div>
 <section id="end" hidden><small>CALDER FALLS</small><h1></h1><p id="result"></p><div id="economics"></div><button hidden id="nextOperation"></button><button id="again">Play again</button> <button id="exitMatch">Main menu</button></section>
@@ -70,19 +63,7 @@
 <div id="detail" hidden><div class="portrait"></div><b></b><span></span></div></main>
 <dialog>
 <button id="close">×</button><small>HEAVY WORKS &nbsp; / &nbsp; FIELD GUIDE 01</small>
-<h1>Calder Basin</h1>
-<p>Press V before starting to inspect the 3D models on WebGL 2 devices. Command the blue center company. Vale and Pike are your AI allies. Defeat the three red companies by scoring 180 points first or leading after five minutes.</p>
-<p><b>Take the bridges.</b> Each held objective (A, B or C) earns one point a second. Bring more ground units than the enemy into the circle. Pickets count twice. Blue and red numbers show capture strength. The current owner keeps scoring until the capture meter reaches neutral. Aircraft fly over the gorge but cannot capture.</p>
-<p><b>Read the terrain.</b> Two narrow service bridges at the far north and south let you flank. Rock shelves block ground travel and fire. In the Quarry (A), the raised road between yellow curbs adds 36 range for ground units. Iron Junction (B) has the widest crossing. In the Floodworks (C), you can shoot across ponds.</p>
-<p><b>Supply your army.</b> The northern mill sends steel and the southern refinery sends fuel. Click Freight to cycle the mix for future departures. Trains already moving keep their load. Storage holds 16 steel and 14 fuel, including reserved materials. </p><p><b>Intercept freight.</b> Right-click a truck or train car to destroy its load. A red route label also directs a raid to a moving car. Each lost resource car costs the center and its supplier one unit of cargo. Trains depart every seven seconds. Aircraft climb on approach and withdraw after a kill.</p>
-<p><b>Forge drive cores.</b> Steel and fuel train Pickets, Striders and Kestrels directly. Your starting veterans are already equipped. Every other new unit needs one drive core in addition to its listed raw materials. Press J or click Cores to place a Forge for 2 steel and 1 fuel. The first steel is included. Your shuttle brings steel and fuel on separate trips, waits three seconds for casting and returns with the core. A lost load must be replaced. The Forge stops dispatching when HQ holds three cores. Click Cores to inspect it. Short rail routes are fastest.</p>
-<p><b>Specialists.</b> Broadside (Alt + 7) lobs shells at ground groups. Whirligig (Alt + 8) flies fast and does extra damage to freight.</p>
-<p><b>Build along a route.</b> Press B to open construction. Pick Works, Repair Yard (Y), Battery (D) or Forge (J). Click flat ground within 165 of a road or siding on your bank, or choose a marked lot. At overview scale use the marked lots. Hold Shift to place more. Works and Yards cost 2 steel and 1 fuel. Batteries cost 3 steel and 1 fuel and fire six times per steel load within 235. Build up to five sites including a slot reserved for a Forge. The first load is included and opens the site. Each refill draws one steel for Works or one fuel for Yards from HQ. Trucks stop when the depot is stocked. Click a Works to deploy there when stocked. H selects HQ. Right-click with either building selected to set its rally point. Yards use stock to repair troops within 160. Empty vehicles return for another load. Replacements take seven seconds.</p>
-<p><b>Capture a switch.</b> Hold an S on the minimap with ground troops for three uncontested seconds. The west switch unlocks your express sites. Take the east switch to cut enemy refills. Loaded trains finish their trips. Rear rail and road sites always operate.</p>
-<p><b>Control the roads.</b> Ground troops move 46% faster on roads. Trucks slow near friendly troops and stop for enemies. Rail freight ignores traffic.</p>
-<p><b>Build reinforcements.</b> Click a portrait or press Alt + 1–8 to build. Cancel a queued order for a full refund. Each company can field nine units. Select Rally and click a location to send new units there automatically. Click Rally again to clear it.</p>
-<p><b>Give orders.</b> Click or drag to select. Shift adds units. Double-click a unit to select its type on screen. F2 selects your army, G ground troops and W aircraft. Right-click open ground to move, an enemy to attack or a crossing to capture. A then click to attack along a route. Shift queues orders. Ctrl + a number saves troops or a building to a group. Shift + a number adds units. Press the number to recall, twice to center. R sets or clears a rally. T toggles a group advance for subsequent moves. Faster units wait for slower ones until contact or the final approach. Attacks on specific targets and retreats always use full speed. S stops. Space pauses. Hold Q or E to orbit, tap for 15°, or drag horizontally with the middle mouse button. Shift + Q/E or the rotation buttons snap to the next 45° view. Rotation requires WebGL 2. L shows local deliveries. Scroll to zoom, right-drag or use arrows to pan. F returns home. C centers your selection. M shows the full map. Click to zoom in or press M again to return. Esc cancels the current mode. Click A, B or C above to look there or right-click to send your selection. Drag the minimap to look around or right-click it to order your selection.</p>
-<p>Light units arrive in four seconds, heavies in seven. An empty company builds at double speed until its first unit deploys. Hover over a portrait for its specialty. You can issue orders while paused.</p>
+<h1>Iron Frontier</h1>
 </dialog>
 <dialog id="cinema" aria-label="Heavy Works launch trailer">
 <button id="exitCinema" aria-label="Close trailer">×</button>
@@ -91,4 +72,4 @@
 </dialog>
 <audio id="soundtrack" src="brass.m4a" preload="auto"></audio>
 <dialog id="operations"><button id="leaveTable" aria-label="Close campaign">×</button><small>CAMPAIGN &nbsp; / &nbsp; SAVED ON THIS DEVICE</small><h2 id="campaignTitle"></h2><div id="campaignBrief"></div><div id="warTable"></div><strong id="supplyGrant"></strong> <button id="newCampaign" hidden>Start a new campaign</button></dialog>
-<script src="game.js?v=eda3eb712157"></script>
+<script src="game.js?v=e91e202677f9"></script>

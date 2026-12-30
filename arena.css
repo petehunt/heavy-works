@@ -976,7 +976,7 @@ progress {
 #roster:has(button:nth-child(2)):not(:has(button:nth-child(4))) .face {
   width: 6cqw;
 }
-/* Main menu and field training */
+/* Main menu */
 #lobby,
 #loading {
   position: fixed;
@@ -1037,7 +1037,6 @@ progress {
   gap: 1.15vh;
 }
 #lobby button,
-#graduate,
 #exitMatch {
   border-radius: 0;
   background: linear-gradient(100deg, #1f394f, #0d1c2c);
@@ -1058,15 +1057,13 @@ progress {
 }
 #lobby button:hover,
 #lobby button:focus-visible,
-#graduate:hover,
 #exitMatch:hover {
   border-color: #ffe6ad;
   filter: brightness(1.27);
 }
 #lobby #launch,
 #lobby #continueGame,
-#continueGame[hidden] + #frontier,
-#lobby [data-size][aria-pressed='true'] {
+#continueGame[hidden] + #frontier {
   background: linear-gradient(115deg, #ffdf95, #d59b40);
   color: #142333;
   border-color: #ffe6ad;
@@ -1090,12 +1087,12 @@ progress {
   margin: 0.2em 0 0.45em;
   font-size: 5.3vmin;
 }
-:is(#fields,#regions) {
+#regions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1.5vmin;
 }
-:is(#fields,#regions) button {
+#regions button {
   padding: 0 0 1.8vmin;
   text-align: left;
   display: flex;
@@ -1106,12 +1103,12 @@ progress {
   background: #0a1827;
   overflow: hidden;
 }
-:is(#fields,#regions) button[aria-pressed='true'] {
+#regions button[aria-pressed='true'] {
   box-shadow: 0 0 0 2px #faca6a;
   background: #244054;
   border-color: #ffde96;
 }
-:is(#fields,#regions) button[aria-pressed='true']:after {
+#regions button[aria-pressed='true']:after {
   content: '✓';
   position: absolute;
   top: 1vmin;
@@ -1120,54 +1117,32 @@ progress {
   color: #142333;
   padding: 0.2em 0.46em;
 }
-:is(#fields,#regions) button div {
+#regions button div {
   width: 100%;
   height: 22vmin;
   background-size: cover;
   background-position: center;
   border-bottom: 1px solid #b99560;
 }
-[data-map='calder'] div {
-  background-image: url(art/view-calder.webp);
-}
-[data-map='narrows'] div {
-  background-image: url(art/view-narrows.webp);
-}
-[data-map='frost'] div {
-  background-image: url(art/view-frost.webp);
-}
-:is(#fields,#regions) button > *:not(div) {
+#regions button > *:not(div) {
   margin: 0 1.6vmin;
 }
-:is(#fields,#regions) small {
+#regions small {
   color: #ecc37c;
   font: 700 max(10px, 1.3vmin) Arial;
   padding-top: 0.9vmin;
 }
-:is(#fields,#regions) strong {
+#regions strong {
   font-size: 3vmin;
 }
-:is(#fields,#regions) span,
-#opposition,
-#setup p {
+#regions span {
   font: 400 max(13px, 1.85vmin) / 1.37 Arial;
   color: #e3e6df;
 }
-.format,
 .actions {
   display: flex;
   align-items: center;
   gap: 1.2vmin;
-}
-.format {
-  margin: 3vmin 0 1vmin;
-}
-#opposition {
-  margin-left: 1vmin;
-}
-#setup p {
-  margin: 1.7vmin 0;
-  color: #ffdfa6;
 }
 .actions {
   justify-content: space-between;
@@ -1182,41 +1157,10 @@ progress {
   text-shadow: 0 2px 5px #000;
   font-size: 3vmin;
 }
-#lesson {
-  position: absolute;
-  top: 1cqw;
-  left: 1cqw;
-  background: #0a1c2ef2;
-  color: #ffedca;
-  border: 1px solid #e6bf74;
-  padding: 1cqw 1.3cqw;
-  width: 27cqw;
-  box-shadow: 0 3px 10px #0005;
-  pointer-events: none;
-}
-#lesson small {
-  color: #ffcf78;
-  margin: 0 0 0.5cqw;
-  font-size: 0.84cqw;
-}
-#lesson b {
-  font: 700 1.4cqw Georgia;
-}
-#lesson p {
-  margin: 0.5cqw 0 0;
-  font: 400 1.05cqw/1.35 Arial;
-  color: white;
-}
-#graduate,
 #exitMatch {
   font-size: 1cqw;
   pointer-events: auto;
   margin-top: 0.6cqw;
-}
-.coach {
-  outline: 0.22cqw solid #ffe089;
-  outline-offset: 0.08cqw;
-  filter: brightness(1.35);
 }
 #mainMenu {
   width: 2.4cqw;
@@ -1238,14 +1182,11 @@ nav {
   .menuActions {
     width: 70vw;
   }
-  :is(#fields,#regions) {
+  #regions {
     grid-template-columns: 1fr;
   }
-  :is(#fields,#regions) button div {
+  #regions button div {
     height: 14vmin;
-  }
-  .format {
-    flex-wrap: wrap;
   }
 }
 #briefing {
@@ -1531,8 +1472,11 @@ nav {
 .industry #jobs:has(#workQueue button:nth-child(2)) #jobName {font-size:.86cqw;flex-shrink:1}
 
 #setup [hidden]{display:none!important}
-#regions{grid-template-columns:repeat(4,minmax(0,1fr))}
-#regions button div{height:24vmin}
+#regions{grid-template-columns:repeat(5,minmax(0,1fr))}
+#regions [data-region="lockjaw"] div{background-image:url(art/view-lockjaw.webp)}
+#variation select{font:bold 1.95vmin Georgia;padding:.65vmin 1vmin;color:#ffedc1;background:#0b1828;border:1px solid #ac8b58}
+#variation select:disabled{opacity:.5}
+#regions button div{height:19vmin}
 #regions [data-region="splitstone"] div{background-image:url(art/view-splitstone.webp)}
 #regions [data-region="sirocco"] div{background-image:url(art/view-sirocco.webp)}
 #regions [data-region="rime"] div{background-image:url(art/view-rime.webp)}
