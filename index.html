@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heavy Works — Iron Frontier</title>
-<link rel="stylesheet" href="arena.css?v=a9e33f2fe5b0">
+<link rel="stylesheet" href="arena.css?v=5ed10d4ec908">
 <section id="lobby">
 <div id="home">
 <div class="eyebrow">◆ &nbsp; INDUSTRIAL WARFARE &nbsp; ◆</div>
@@ -16,6 +16,7 @@
 <button id="manual">Field guide</button>
 </div>
 </div>
+<button id="menuFullscreen" class="fullscreen" aria-keyshortcuts="Alt+Enter" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path/></svg><span></span></button>
 <button id="watchTrailer"><span aria-hidden="true">▶</span> Watch trailer <small>0:34</small></button>
 <section id="setup" hidden>
 <div class="eyebrow">HEAVY WORKS &nbsp; / &nbsp; SKIRMISH</div>
@@ -40,7 +41,7 @@
  <div class="objective"><div id="flags"></div><small>FIRST TO 180</small></div>
  <div class="side red"><output id="red">0</output> <b>CINNABAR</b><div><i></i></div></div>
  </section>
- <nav><button id="mainMenu" title="Main menu" aria-label="Main menu">☰</button><span id="timer">05:00</span><button id="mix" aria-label="Audio mixer" title="Audio mixer">☷</button><section id="levels" hidden><b id="nowPlaying">Iron River</b><button id="next" title="Next track">Next ▸</button><label>Music<input id="scoreGain" type="range" value="23"><output></output></label><label>Effects<input id="effectsGain" type="range" value="68"><output></output></label></section><button id="music" title="Music" aria-label="Toggle music and effects">♫</button><button id="help" title="Field guide">?</button><button id="reset" title="Restart" aria-label="Restart">↻</button><button id="play">▶ START</button></nav>
+ <nav><button id="mainMenu" title="Main menu" aria-label="Main menu">☰</button><span id="timer">05:00</span><button id="mix" aria-label="Audio mixer" title="Audio mixer">☷</button><section id="levels" hidden><b id="nowPlaying">Iron River</b><button id="next" title="Next track">Next ▸</button><label>Music<input id="scoreGain" type="range" value="23"><output></output></label><label>Effects<input id="effectsGain" type="range" value="68"><output></output></label></section><button id="music" title="Music" aria-label="Toggle music and effects">♫</button><button id="gameFullscreen" class="fullscreen" aria-keyshortcuts="Alt+Enter" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path/></svg></button><button id="help" title="Field guide">?</button><button id="reset" title="Restart" aria-label="Restart">↻</button><button id="play">▶ START</button></nav>
 </header>
 <div class="board"><canvas width="1774" height="887"></canvas>
 <aside id="briefing" hidden><strong></strong><span></span></aside>
@@ -90,4 +91,4 @@
 </dialog>
 <audio id="soundtrack" src="brass.m4a" preload="auto"></audio>
 <dialog id="operations"><button id="leaveTable" aria-label="Close campaign">×</button><small>CAMPAIGN &nbsp; / &nbsp; SAVED ON THIS DEVICE</small><h2 id="campaignTitle"></h2><div id="campaignBrief"></div><div id="warTable"></div><strong id="supplyGrant"></strong> <button id="newCampaign" hidden>Start a new campaign</button></dialog>
-<script src="game.js?v=a2f1061943a3"></script>
+<script src="game.js?v=eda3eb712157"></script>
