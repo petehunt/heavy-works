@@ -1696,3 +1696,10 @@ nav {
   font:700 clamp(13px,1.7vmin,20px) Arial;
 }
 #lobby:has(#home[hidden]) #menuFullscreen {display:none}
+.industry .face.lastWord {
+  inset: 0;
+  width: 100%;
+  mask: none;
+  transform: none;
+  background: url(art/last-word.webp) no-repeat 28.83065% .53% / 875% 984.375%;
+}
