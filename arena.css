@@ -1474,15 +1474,12 @@ nav {
 #setup [hidden]{display:none!important}
 #regions{grid-template-columns:repeat(5,minmax(0,1fr))}
 #regions [data-region="lockjaw"] div{background-image:url(art/view-lockjaw.webp)}
-#variation select{font:bold 1.95vmin Georgia;padding:.65vmin 1vmin;color:#ffedc1;background:#0b1828;border:1px solid #ac8b58}
-#variation select:disabled{opacity:.5}
 #regions button div{height:19vmin}
 #regions [data-region="splitstone"] div{background-image:url(art/view-splitstone.webp)}
 #regions [data-region="sirocco"] div{background-image:url(art/view-sirocco.webp)}
 #regions [data-region="rime"] div{background-image:url(art/view-rime.webp)}
 #regions [data-region="oxbow"] div{background-image:url(art/view-oxbow.webp)}
 #variation{display:flex;align-items:center;gap:1.7vmin;margin:2.6vmin 0;color:#f8d9a1;font:1.85vmin Arial;flex-wrap:wrap}
-#variation span{color:#b6d2dd}
 #variation input,#variation button{font:bold 1.95vmin Georgia;padding:.72vmin 1.2vmin}
 #variation input{background:#0b1828;color:#fff1d9;border:1px solid #8d785b;width:12vmin;margin-left:1vmin}
 @media(max-aspect-ratio:1/1){
@@ -1658,11 +1655,13 @@ nav {
 #stores small {letter-spacing:normal;text-transform:none;font-size:.85cqw}
 
 #warFormat{float:right;display:flex;gap:.6vmin}
-#warFormat button,#teamSlots button{background:#0c1d2c;border:1px solid #506175;color:#e0ebef;padding:.85vmin 2vmin;font:bold 1.85vmin Arial;cursor:pointer;text-transform:capitalize}
-#warFormat button[aria-pressed=true],#teamSlots button[aria-pressed=true]{color:#152437;background:#f5d28a;border-color:#fff1b8}
+#teamSlots select{min-width:0;width:100%;text-align:center}
+#warFormat button,#teamSlots select,#teamSlots button{background:#0c1d2c;border:1px solid #506175;color:#e0ebef;padding:.85vmin 2vmin;font:bold 1.85vmin Arial;cursor:pointer;text-transform:capitalize}
+#warFormat button[aria-pressed=true],#teamSlots button:disabled{color:#152437;background:#f5d28a;border-color:#fff1b8}
 #teamSlots button:disabled{cursor:default;opacity:1}
-#teamSlots button:hover,#warFormat button:hover{border-color:#fff5cd}
-#teamSlots>div{display:grid;grid-template-columns:12% repeat(3,1fr);gap:1vmin;align-items:center;margin:.7vmin 0}
+#teamSlots select:hover,#warFormat button:hover{border-color:#fff5cd}
+#setup.teamSetup #teamSlots>div{grid-template-columns:10% repeat(3,minmax(0,1fr))}
+#teamSlots>div{display:grid;grid-template-columns:1fr 1fr;gap:1vmin;align-items:center;margin:.7vmin 0}
 #teamSlots strong{font:bold 1.9vmin Georgia;color:#87dfff}
 #teamSlots>div+div strong{color:#ff9980}
 #setup.teamSetup{padding:2.7vmin 3.8vmin;margin:2vh auto}
