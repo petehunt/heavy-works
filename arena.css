@@ -1543,8 +1543,8 @@ nav {
 #exchange[data-result=gain] {--result:#8fe7c5}
 #exchange[data-result=loss] {--result:#ff9780}
 .industry #portrait svg {width:74%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
-.industry .face:is(.hog,.blimp,.specialist,.burner) {background-image:url(art/vehicles.webp);background-size:3600% 2700%;background-repeat:no-repeat}
-.industry .face.hog {background-position:39.2857% 1.154%;transform:none}
+.industry .face:is(.hog,.blimp,.specialist,.burner) {background-image:url(art/vehicles.webp);background-size:3600% 3000%;background-repeat:no-repeat}
+.industry .face.hog {background-position:39.2857% 1.035%;transform:none}
 .industry header {gap:.6cqw}
 .industry #score {width:16.5cqw;min-width:0}
 .industry #supplies {gap:.68cqw}
@@ -1566,7 +1566,7 @@ nav {
  @keyframes tradeDown {18%{transform:translateY(.6cqw);background:#7b3224;box-shadow:0 0 1.25cqw #fa725566}36%{transform:translateX(-.28cqw)}49%{transform:translateX(.18cqw)}}
 }
 
-.industry .face.blimp {background-position:39.2857% 12.5%;transform:none}
+.industry .face.blimp {background-position:39.2857% 11.207%;transform:none}
 
 .industry #commandDeck #crew {background:#ead3aa}
 .industry #commandDeck #crew .face,.industry #commandDeck #cards .hog,.industry #selectionGrid :is(.hog,.blimp) {inset:0;width:100%;mask:none;transform:none}
@@ -1574,7 +1574,7 @@ nav {
 #warScore b span:first-child {color:#8fe7c5}
 #warScore b span:last-child {color:#ff9c85}
 .industry #commandDeck #supportDeck button {background:#ead3aa}
-.industry .face.specialist {inset:0;width:100%;transform:none;mask:none;background-position:39.4366% var(--row);background-size:7200% 5400%}
+.industry .face.specialist {inset:0;width:100%;transform:none;mask:none;background-position:39.51% var(--row);background-size:5400% 4500%}
 
 .industry .face.burner {inset:0;width:100%;transform:none;mask:none}
 .industry #swapSeat {background:#153849;color:#ffdc90;border:1px solid #587887;font:bold .88cqw Arial;white-space:nowrap;padding:.43cqw .65cqw}
@@ -1647,8 +1647,8 @@ nav {
 #economics{white-space:pre-line;font:1cqw/1.6 Arial;color:#f8da9e;margin:1cqw 0}
 /* Center the complete Firebat on column 9, row 16 of the 24×18 vehicle sheet. */
 .industry .face.burner {
-  background-size:2767.568% 2075.676%;
-  background-position:39.43% 93.046%;
+  background-size:2767.568% 2306.307%;
+  background-position:39.43% 93.773%;
 }
 
 /* Freight income. Keep the command targets fixed as the rates change. */
@@ -1702,4 +1702,9 @@ nav {
   mask: none;
   transform: none;
   background: url(art/last-word.webp) no-repeat 28.83065% .53% / 875% 984.375%;
+}
+
+.industry .face.bazooka {
+  inset:0;width:100%;transform:none;mask:none;
+  background:url(art/troops.webp) 35.9% 13.25% / 1300% 866.67% no-repeat;
 }
