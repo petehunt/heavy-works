@@ -1,7 +1,7 @@
 <!doctype html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Heavy Works — Iron Frontier</title>
-<link rel="stylesheet" href="arena.css?v=78d6a1dd2a11">
+<link rel="stylesheet" href="arena.css?v=343cf64b9937">
 <section id="lobby">
 <div id="home">
 <div class="eyebrow">◆ &nbsp; INDUSTRIAL WARFARE &nbsp; ◆</div>
@@ -18,8 +18,10 @@
 <button id="watchTrailer"><span aria-hidden="true">▶</span> Watch trailer <small>0:56</small></button>
 <section id="setup" hidden>
 <div class="eyebrow">HEAVY WORKS &nbsp; / &nbsp; SKIRMISH</div>
-<h2>Choose a battlefield</h2>
-<div id="regions" role="group" aria-label="Iron Frontier maps"></div>
+<h2>Cinder Pass</h2>
+<div id="passCard"><canvas id="passPreview" width="960" height="600" aria-label="Seeded map preview"></canvas>
+<div><strong id="passClimate"></strong><p>Each base has a main choke and a narrow backdoor. Secure your Oil and Ether reserve, then contest the richer valley.</p>
+<small>Shuffle changes the biome and resource positions.</small></div></div>
 <div id="variation"><label>Map seed <input type="number" id="seed" min="0" max="999999" step="1" required></label><button id="roll">Shuffle</button><div id="warFormat"><button id="soloWar">1 v 1</button><button id="teamWar">3 v 3</button></div></div>
 <div id="teamSlots"></div>
 <div class="actions"><button id="back">‹ &nbsp; Back</button><button id="launch">Deploy &nbsp; ▸</button></div>
@@ -71,4 +73,4 @@
 </dialog>
 <audio id="soundtrack" src="brass.m4a" preload="auto"></audio>
 <dialog id="operations"><button id="leaveTable" aria-label="Close campaign">×</button><small>CAMPAIGN &nbsp; / &nbsp; SAVED ON THIS DEVICE</small><h2 id="campaignTitle"></h2><div id="campaignBrief"></div><div id="warTable"></div><strong id="supplyGrant"></strong> <button id="newCampaign" hidden>Start a new campaign</button></dialog>
-<script src="game.js?v=fd05ca43033f"></script>
+<script src="game.js?v=5b6b3850cb90"></script>

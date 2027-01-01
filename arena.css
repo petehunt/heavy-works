@@ -1087,58 +1087,12 @@ progress {
   margin: 0.2em 0 0.45em;
   font-size: 5.3vmin;
 }
-#regions {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5vmin;
-}
-#regions button {
-  padding: 0 0 1.8vmin;
-  text-align: left;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6vmin;
-  position: relative;
-  border-color: #607181;
-  background: #0a1827;
-  overflow: hidden;
-}
-#regions button[aria-pressed='true'] {
-  box-shadow: 0 0 0 2px #faca6a;
-  background: #244054;
-  border-color: #ffde96;
-}
-#regions button[aria-pressed='true']:after {
-  content: '✓';
-  position: absolute;
-  top: 1vmin;
-  right: 1vmin;
-  background: #ffda83;
-  color: #142333;
-  padding: 0.2em 0.46em;
-}
-#regions button div {
-  width: 100%;
-  height: 22vmin;
-  background-size: cover;
-  background-position: center;
-  border-bottom: 1px solid #b99560;
-}
-#regions button > *:not(div) {
-  margin: 0 1.6vmin;
-}
-#regions small {
-  color: #ecc37c;
-  font: 700 max(10px, 1.3vmin) Arial;
-  padding-top: 0.9vmin;
-}
-#regions strong {
-  font-size: 3vmin;
-}
-#regions span {
-  font: 400 max(13px, 1.85vmin) / 1.37 Arial;
-  color: #e3e6df;
-}
+#passCard {display:flex;align-items:center;gap:3vmin;background:#091725bb;border:1px solid #6d7e83;padding:1.4vmin 2.5vmin 1.4vmin 1.4vmin}
+#passPreview {width:min(40%,39vmin);height:auto;border:1px solid #d0b682}
+#passClimate {color:#ffda89;letter-spacing:.1em;text-transform:uppercase;font-size:max(12px,1.65vmin)}
+#passCard p {font:normal max(14px,2.2vmin)/1.45 Arial;color:#f4ebdb;margin:1.2vmin 0}
+#passCard small {font:normal max(12px,1.75vmin)/1.4 Arial;color:#b9cbda}
+@media(max-width:600px){#passCard{flex-direction:column;gap:1.5vmin}#passPreview{width:56%}}
 .actions {
   display: flex;
   align-items: center;
@@ -1181,12 +1135,6 @@ nav {
   }
   .menuActions {
     width: 70vw;
-  }
-  #regions {
-    grid-template-columns: 1fr;
-  }
-  #regions button div {
-    height: 14vmin;
   }
 }
 #briefing {
@@ -1477,20 +1425,9 @@ nav {
 .industry #jobName {flex-shrink:0;max-width:100%}
 
 #setup [hidden]{display:none!important}
-#regions{grid-template-columns:repeat(5,minmax(0,1fr))}
-#regions [data-region="lockjaw"] div{background-image:url(art/view-lockjaw.webp)}
-#regions button div{height:19vmin}
-#regions [data-region="splitstone"] div{background-image:url(art/view-splitstone.webp)}
-#regions [data-region="sirocco"] div{background-image:url(art/view-sirocco.webp)}
-#regions [data-region="rime"] div{background-image:url(art/view-rime.webp)}
-#regions [data-region="oxbow"] div{background-image:url(art/view-oxbow.webp)}
 #variation{display:flex;align-items:center;gap:1.7vmin;margin:2.6vmin 0;color:#f8d9a1;font:1.85vmin Arial;flex-wrap:wrap}
 #variation input,#variation button{font:bold 1.95vmin Georgia;padding:.72vmin 1.2vmin}
 #variation input{background:#0b1828;color:#fff1d9;border:1px solid #8d785b;width:12vmin;margin-left:1vmin}
-@media(max-aspect-ratio:1/1){
- #regions{grid-template-columns:1fr 1fr}
- #regions button div{height:13vmin}
-}
 #rate{position:absolute;top:5cqw;left:.8cqw;pointer-events:none;background:#0a192bde;color:#96efdb;padding:.3cqw .45cqw;font:bold 1cqw monospace}
 
 #marquee {position:absolute;pointer-events:none;background:#55eeca44;border:1.5px solid #162735;box-shadow:inset 0 0 0 1px #7af9d4;will-change:transform}
@@ -1672,7 +1609,7 @@ nav {
 #teamSlots strong{padding-top:2.2vmin;font:bold 1.9vmin Georgia;color:#87dfff}
 #teamSlots>div+div strong{color:#ff9980}
 #setup.teamSetup{padding:2.7vmin 3.8vmin;margin:2vh auto}
-.teamSetup #regions button div{height:15vmin}
+
 .teamSetup #variation{margin:1.4vmin 0}
 .teamSetup .actions{margin-top:1.3vmin}
 #table .invites{max-height:46vh;overflow:auto}
