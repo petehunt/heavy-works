@@ -1068,40 +1068,125 @@ progress {
   color: #142333;
   border-color: #ffe6ad;
 }
-#lobby:has(#setup:not([hidden])):before {
-  filter: brightness(0.35) blur(5px);
+#lobby:not([hidden]):has(#setup:not([hidden])) {
+  display: grid;
+  place-items: safe center;
+  padding: 4vh 0;
 }
+#lobby:not([hidden]):has(#setup:not([hidden])):before {
+  filter: brightness(.46);
+}
+#lobby:not([hidden]):has(#setup:not([hidden])):after {display:none}
 #setup {
+  --brass: #c29856;
+  --rule: #b394626b;
   position: relative;
-  width: min(91vw, 135vh, 1320px);
-  margin: 5vh auto;
-  padding: 3.8vmin;
-  background: linear-gradient(126deg, #142f44, #0c1929f7);
-  box-shadow:
-    0 12px 55px #0007,
-    inset 0 0 0 4px #101e2c,
-    inset 0 0 0 5px #a68049;
-  border: 1px solid #dfc490;
+  width: min(93vw, 148vh, 1240px);
+  min-width: min(93vw, 848px);
+  padding: 1.85em 2.25em;
+  background: radial-gradient(ellipse at top left,#203d50,transparent 68%),linear-gradient(135deg,#112334,#0a1724);
+  border: 1px solid #c8a467;
+  box-shadow: 0 20px 76px #000b,inset 0 0 0 5px #0a1928,inset 0 0 0 6px #ad925b73;
+  font-size: clamp(14px,min(1.37vw,2.12vh),18px);
 }
-#setup h2 {
-  margin: 0.2em 0 0.45em;
-  font-size: 5.3vmin;
+.briefing,#setup .actions,#variation,.mapKey,#teamSlots strong,#warFormat {
+  display:flex;
+  align-items:center;
 }
-#passCard {display:flex;align-items:center;gap:3vmin;background:#091725bb;border:1px solid #6d7e83;padding:1.4vmin 2.5vmin 1.4vmin 1.4vmin}
-#passPreview {width:min(40%,39vmin);height:auto;border:1px solid #d0b682}
-#passClimate {color:#ffda89;letter-spacing:.1em;text-transform:uppercase;font-size:max(12px,1.65vmin)}
-#passCard p {font:normal max(14px,2.2vmin)/1.45 Arial;color:#f4ebdb;margin:1.2vmin 0}
-#passCard small {font:normal max(12px,1.75vmin)/1.4 Arial;color:#b9cbda}
-@media(max-width:600px){#passCard{flex-direction:column;gap:1.5vmin}#passPreview{width:56%}}
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 1.2vmin;
+.briefing,#setup .actions,#teamSlots strong {justify-content:space-between}
+#setup .eyebrow {font-size:.73em;text-transform:uppercase;letter-spacing:.21em}
+#setup h2 {font:bold 2.85em/1 Georgia;letter-spacing:-.035em;margin:.14em 0 0;color:#fff0cd}
+#warFormat {border:1px solid var(--brass);background:#081521;padding:3px}
+#setup #warFormat button {
+  font:bold .94em Arial;letter-spacing:.06em;padding:.7em 1.7em;color:#c9d4db;
+  background:none;border:0;box-shadow:none
 }
-.actions {
-  justify-content: space-between;
-  padding-top: 1.8vmin;
-  border-top: 1px solid #876b42;
+#setup #warFormat button[aria-pressed=true] {
+  background:linear-gradient(#ffe4aa,#d9aa60);color:#162736;
+}
+.deployment {
+  display:grid;grid-template-columns: 1.6fr 1fr;gap:2.1em;margin:1.5em 0;
+}
+#passCard,#teamSlots {min-width:0}
+.chart {position:relative;padding:4px;background:#07141e;border:1px solid var(--brass)}
+#passPreview {width:100%;height:auto;display:block}
+.mapKey {flex-wrap:wrap;gap:1em;color:#d5dce0;font: .77em Arial;margin:1.1em 0 1.45em}
+.mapKey strong {margin-right:auto;letter-spacing:.12em;text-transform:uppercase;color:#ffda90}
+.mapKey span {display:flex;align-items:center;gap:.42em}
+.mapKey span:before {content:'';width:.67em;height:.67em;background:#ffcd39;border:1px solid #fff6;border-radius:50%}
+.mapKey span:nth-of-type(2):before {background:#dd6a32}
+.mapKey span:nth-of-type(3):before {background:#111621;border-color:#ccc}
+.mapKey span:nth-of-type(4):before {background:#c280ff}
+.mapKey span:last-child:before {background:repeating-linear-gradient(-45deg,#232128 0 3px,#ffbe42 3px 6px);width:1.05em;border-radius:0}
+#variation {gap:.65em;font: .9em Arial;color:#becdd6}
+#variation input,#setup #roll,#teamSlots select,#setup #teamSlots button {
+  background:#0a1927;border:1px solid #506572;color:#f0f4f5;font: bold 1em Arial;
+  border-radius:0;padding:.62em .9em;box-shadow:none;
+}
+#variation input {width:7.8em;margin-left:.45em;font:1em monospace;letter-spacing:.08em;appearance:textfield}
+#variation input::-webkit-inner-spin-button {appearance:none}
+#setup #roll {display:flex;gap:.55em;align-items:center;background:#20384a;color:#ffe0a1;border-color:#947d54}
+#roll svg {width:1em;height:1em}
+.roster {display:flex;flex-direction:column;min-width:0;gap:1.5em}
+.passNote {font:1em/1.55 Georgia;color:#d3dee5;margin:auto 0 .5em;max-width:40ch}
+.passNote strong {display:block;color:#edc07c;text-transform:uppercase;font:bold .74em Arial;letter-spacing:.15em;margin-bottom:.75em}
+.teamSetup .passNote {display:none}
+#teamSlots {display:grid;gap:1.5em}
+.teamSetup #teamSlots {flex:1;grid-template-rows:1fr 1fr}
+.teamSetup #teamSlots>div {display:grid;grid-template-rows:auto repeat(3,1fr)}
+#teamSlots>div {--accent:#8dc9ff;--wash:#36679b66}
+#teamSlots>div+div {--accent:#ff9d80;--wash:#9e493d5c}
+#teamSlots strong {
+  font:bold 1.18em Georgia;color:var(--accent);
+  background:linear-gradient(90deg,var(--wash),transparent);
+  border-left:3px solid currentColor;padding:.48em .72em;
+}
+#teamSlots strong:after {content:'Northwest';font: bold .56em Arial;text-transform:uppercase;letter-spacing:.14em}
+#teamSlots>div+div strong:after {content:'Southeast'}
+#teamSlots>div>div {
+  display:grid;grid-template-columns:1fr 52%;align-items:center;
+  border-bottom:1px solid #b0c9d72b;padding:.56em 0 .56em .9em;
+  font: .91em Arial;
+}
+#teamSlots label {display:flex;align-items:center;color:#edf0f0;gap:.7em}
+#teamSlots label:before {
+  content:'';display:block;width:.85em;height:1.05em;background:var(--company);
+  clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)
+}
+#teamSlots select,#setup #teamSlots button {font-size:.94em;min-width:0;width:100%;padding:.55em .65em}
+#teamSlots select {cursor:pointer;color-scheme:dark}
+#teamSlots select:hover {border-color:#dfbf8b}
+#setup #teamSlots button {color:var(--accent);background:none;border-color:transparent;cursor:default;text-align:left;opacity:1}
+#setup:not(.teamSetup) #teamSlots {align-content:start;gap:2em}
+#setup:not(.teamSetup) #teamSlots>div>div {padding-block:1.2em}
+#setup .actions {border-top:1px solid var(--rule);padding-top:1.25em}
+#setup .actions button {font-size:1.1em;padding:.64em 1.5em}
+#setup #launch {min-width:10.5em}
+#setup #launch:after {content:' ▸';margin-left:.6em}
+@media(max-width:850px){
+  #setup {padding:1.5em}
+  .deployment {gap:1.4em;grid-template-columns:1.38fr 1fr}
+  .mapKey {gap:.75em}
+}
+@media(max-width:740px){
+  #setup {padding:1.4em 1.25em .8em}
+  #lobby:not([hidden]):has(#setup:not([hidden])) {padding:1.5vh 0}
+  #setup .actions {position:sticky;bottom:0;background:#0b1a29;padding:.7em 0;box-shadow:0 -8px 14px #0b1a29aa}
+  #teamSlots>div>div {padding-block:.35em}
+  #teamSlots,.teamSetup #teamSlots {gap:1em}
+  .passNote {display:none}
+  .deployment {margin:1em 0;gap:1.1em}
+  #variation {flex-wrap:wrap}
+  .mapKey {margin:.75em 0}
+  #setup .briefing {flex-wrap:wrap;gap:.5em}
+  #setup h2 {font-size:2em}
+  #setup .eyebrow {font-size:.62em;letter-spacing:.12em}
+  #setup #warFormat button {padding:.6em .72em;font-size:.86em}
+  .deployment {grid-template-columns:1fr}
+  .mapKey {flex-wrap:wrap;gap:.7em;font-size:.8em}
+  .mapKey strong {width:100%}
+  #setup:not(.teamSetup) #teamSlots {gap:1em}
+  #setup .actions button {padding:.7em 1em;min-width:0}
 }
 #loading {
   z-index: 20;
@@ -1425,9 +1510,6 @@ nav {
 .industry #jobName {flex-shrink:0;max-width:100%}
 
 #setup [hidden]{display:none!important}
-#variation{display:flex;align-items:center;gap:1.7vmin;margin:2.6vmin 0;color:#f8d9a1;font:1.85vmin Arial;flex-wrap:wrap}
-#variation input,#variation button{font:bold 1.95vmin Georgia;padding:.72vmin 1.2vmin}
-#variation input{background:#0b1828;color:#fff1d9;border:1px solid #8d785b;width:12vmin;margin-left:1vmin}
 #rate{position:absolute;top:5cqw;left:.8cqw;pointer-events:none;background:#0a192bde;color:#96efdb;padding:.3cqw .45cqw;font:bold 1cqw monospace}
 
 #marquee {position:absolute;pointer-events:none;background:#55eeca44;border:1.5px solid #162735;box-shadow:inset 0 0 0 1px #7af9d4;will-change:transform}
@@ -1596,22 +1678,6 @@ nav {
 .industry #supplies [data-stock].raided {background:linear-gradient(0deg,#c138253d,transparent);box-shadow:inset 0 -2px #ff7860;color:#ffad96}
 #stores small {letter-spacing:normal;text-transform:none;font-size:.85cqw}
 
-#warFormat{margin-left:auto;display:flex;gap:.6vmin}
-#teamSlots>div>div{display:grid;min-width:0;gap:.4vmin}
-#teamSlots label{font:bold 1.65vmin Arial;color:#e0ebef;text-align:center}
-#teamSlots select{min-width:0;width:100%;text-align:center}
-#warFormat button,#teamSlots select,#teamSlots button{background:#0c1d2c;border:1px solid #506175;color:#e0ebef;padding:.85vmin 2vmin;font:bold 1.85vmin Arial;cursor:pointer;text-transform:capitalize}
-#warFormat button[aria-pressed=true],#teamSlots button:disabled{color:#152437;background:#f5d28a;border-color:#fff1b8}
-#teamSlots button:disabled{cursor:default;opacity:1}
-#teamSlots select:hover,#warFormat button:hover{border-color:#fff5cd}
-#setup.teamSetup #teamSlots>div{grid-template-columns:10% repeat(3,minmax(0,1fr))}
-#teamSlots>div{display:grid;grid-template-columns:1fr 1fr;gap:1vmin;align-items:center;margin:.7vmin 0}
-#teamSlots strong{padding-top:2.2vmin;font:bold 1.9vmin Georgia;color:#87dfff}
-#teamSlots>div+div strong{color:#ff9980}
-#setup.teamSetup{padding:2.7vmin 3.8vmin;margin:2vh auto}
-
-.teamSetup #variation{margin:1.4vmin 0}
-.teamSetup .actions{margin-top:1.3vmin}
 #table .invites{max-height:46vh;overflow:auto}
 #table .invites label{display:flex;align-items:center;justify-content:space-between;gap:1em;font:bold 16px Arial;margin:.6em 0}
 #table .invites input{min-width:0;width:min(34vw,320px);background:#0b1c2b;color:#fff;padding:10px;border:1px solid #93794a}
