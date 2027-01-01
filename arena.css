@@ -1545,8 +1545,8 @@ nav {
 #exchange[data-result=gain] {--result:#8fe7c5}
 #exchange[data-result=loss] {--result:#ff9780}
 .industry #portrait svg {width:74%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
-.industry .face:is(.hog,.blimp,.specialist,.burner) {background-image:url(art/vehicles.webp);background-size:3600% 3000%;background-repeat:no-repeat}
-.industry .face.hog {background-position:39.2857% 1.035%;transform:none}
+.industry .face:is(.hog,.blimp,.specialist,.burner) {background-image:url(art/vehicles.webp);background-size:3600% 4200%;background-repeat:no-repeat}
+.industry .face.hog {background-position:39.2857% .732%;transform:none}
 .industry header {gap:.6cqw}
 .industry #score {width:16.5cqw;min-width:0}
 .industry #supplies {gap:.68cqw}
@@ -1568,7 +1568,7 @@ nav {
  @keyframes tradeDown {18%{transform:translateY(.6cqw);background:#7b3224;box-shadow:0 0 1.25cqw #fa725566}36%{transform:translateX(-.28cqw)}49%{transform:translateX(.18cqw)}}
 }
 
-.industry .face.blimp {background-position:39.2857% 11.207%;transform:none}
+.industry .face.blimp {background-position:39.2857% 8.049%;transform:none}
 
 .industry #commandDeck #crew {background:#ead3aa}
 .industry #commandDeck #crew .face,.industry #commandDeck #cards .hog,.industry #selectionGrid :is(.hog,.blimp) {inset:0;width:100%;mask:none;transform:none}
@@ -1576,7 +1576,7 @@ nav {
 #warScore b span:first-child {color:#8fe7c5}
 #warScore b span:last-child {color:#ff9c85}
 .industry #commandDeck #supportDeck button {background:#ead3aa}
-.industry .face.specialist {inset:0;width:100%;transform:none;mask:none;background-position:39.51% var(--row);background-size:5400% 4500%}
+.industry .face.specialist {inset:0;width:100%;transform:none;mask:none;background-position:39.51% var(--row);background-size:5400% 6300%}
 
 .industry .face.burner {inset:0;width:100%;transform:none;mask:none}
 .industry #swapSeat {background:#153849;color:#ffdc90;border:1px solid #587887;font:bold .88cqw Arial;white-space:nowrap;padding:.43cqw .65cqw}
@@ -1647,10 +1647,10 @@ nav {
 #warTable button.secured{opacity:1;background:#20463e;border-color:#629e89}
 #warTable button:enabled:hover{background:#366077}
 #economics{white-space:pre-line;font:1cqw/1.6 Arial;color:#f8da9e;margin:1cqw 0}
-/* Center the complete Firestarter on column 9, row 16 of the 24×18 vehicle sheet. */
+/* Center the complete Firestarter on column 9, row 18 of the 24×28 vehicle sheet. */
 .industry .face.burner {
-  background-size:2767.568% 2306.307%;
-  background-position:39.43% 93.773%;
+  background-size:2767.568% 3228.829%;
+  background-position:39.43% 66.56%;
 }
 
 /* Freight income. Keep the command targets fixed as the rates change. */
@@ -1696,3 +1696,62 @@ nav {
 }
 .industry .claimIcon {background-image:url(art/claim-icons.webp);background-size:400% 100%}
 .industry #supplies [data-stock=gold]:before {clip-path:polygon(0 46%,25% 14%,70% 7%,100% 37%,88% 82%,46% 98%,6% 79%);background:linear-gradient(145deg,#fff6b2 25%,#ffd542 26% 49%,#e79914 50% 70%,#9d5910 71%)}
+
+/* Control groups sit above the radar. One row per hotkey, including zero. */
+.industry #groups {
+  flex-direction:column;
+  background:none;
+  gap:.16cqw;
+  padding:0;
+  bottom:13.7cqw;
+  z-index:3;
+}
+.industry #groups button {
+  position:relative;
+  margin:0;
+  padding:0;
+  width:4.05cqw;
+  height:2.85cqw;
+  overflow:hidden;
+  border:1px solid #a79261;
+  background:radial-gradient(circle at 56% 46%,#efdeb7,#9d895e);
+  box-shadow:0 .12cqw .25cqw #0816208c;
+}
+.industry #groups button:hover {border-color:#ffeb9f;filter:brightness(1.14)}
+.industry #groups :is(.face,.planIcon) {
+  position:absolute;
+  inset:0 auto 0 .65cqw;
+  width:2.8cqw;
+  height:100%;
+  transform:none;
+  mask:none;
+  pointer-events:none;
+}
+.industry #groups :is(b,strong) {
+  position:absolute;
+  margin:0;
+  padding:.06cqw .22cqw;
+  font:700 .9cqw/1.05 Arial;
+  font-variant-numeric:tabular-nums;
+  color:#fff6d8;
+  background:#0b1a2cef;
+}
+.industry #groups b {top:0;left:0;color:#ffe192}
+.industry #groups strong {right:0;bottom:0}
+#battlefield {
+  color:inherit;
+  background:#112439;
+  border:1px solid #90784a;
+  font:inherit;
+  font-size:.84em;
+  padding:.1em .45em;
+  max-width:100%;
+  cursor:pointer;
+}
+#battlefield:hover,#battlefield:focus-visible {border-color:#ffdf95}
+.mapKey span[hidden]{display:none}
+.industry #rebuild:not([hidden]) {display:grid;gap:.32cqw;color:#ffcd79;font-variant-numeric:tabular-nums}
+.industry #rebuild progress {width:100%;height:.36cqw;border:0;appearance:none;background:#081323}
+.industry #rebuild progress::-webkit-progress-bar {background:#081323}
+.industry #rebuild progress::-webkit-progress-value {background:#ffbf64}
+.industry #rebuild progress::-moz-progress-bar {background:#ffbf64}
