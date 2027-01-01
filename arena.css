@@ -1113,12 +1113,10 @@ progress {
 .mapKey {flex-wrap:wrap;gap:1em;color:#d5dce0;font: .77em Arial;margin:1.1em 0 1.45em}
 .mapKey strong {margin-right:auto;letter-spacing:.12em;text-transform:uppercase;color:#ffda90}
 .mapKey span {display:flex;align-items:center;gap:.42em}
-.mapKey span:before {content:'';width:.67em;height:.67em;background:#ffcd39;border:1px solid #fff6;border-radius:50%}
-.mapKey span:nth-of-type(2):before {background:#dd6a32}
-.mapKey span:nth-of-type(3):before {background:#111621;border-color:#ccc}
-.mapKey span:nth-of-type(4):before {background:#c280ff}
-.mapKey span:last-child:before {background:repeating-linear-gradient(-45deg,#232128 0 3px,#ffbe42 3px 6px);width:1.05em;border-radius:0}
-#variation {gap:.65em;font: .9em Arial;color:#becdd6}
+.mapKey canvas {width:1.5em;height:1.5em}
+.mapKey span:last-child:before {content:'';height:.8em;border:1px solid #fff6;background:repeating-linear-gradient(-45deg,#232128 0 3px,#ffbe42 3px 6px);width:1.05em;border-radius:0}
+#variation small {margin-left:auto;color:#c0cfda;font:italic .95em Georgia}
+#variation {flex-wrap:wrap;gap:.65em;font: .9em Arial;color:#becdd6}
 #variation input,#setup #roll,#teamSlots select,#setup #teamSlots button {
   background:#0a1927;border:1px solid #506572;color:#f0f4f5;font: bold 1em Arial;
   border-radius:0;padding:.62em .9em;box-shadow:none;
@@ -1176,7 +1174,7 @@ progress {
   #teamSlots,.teamSetup #teamSlots {gap:1em}
   .passNote {display:none}
   .deployment {margin:1em 0;gap:1.1em}
-  #variation {flex-wrap:wrap}
+  #variation small {width:100%;margin:0}
   .mapKey {margin:.75em 0}
   #setup .briefing {flex-wrap:wrap;gap:.5em}
   #setup h2 {font-size:2em}
