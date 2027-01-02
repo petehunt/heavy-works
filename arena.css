@@ -1647,10 +1647,10 @@ nav {
 #warTable button.secured{opacity:1;background:#20463e;border-color:#629e89}
 #warTable button:enabled:hover{background:#366077}
 #economics{white-space:pre-line;font:1cqw/1.6 Arial;color:#f8da9e;margin:1cqw 0}
-/* Center the complete Firestarter on column 9, row 18 of the 24×28 vehicle sheet. */
+/* Firestarter, column 10 row 18. Frame the tanks and nozzle in a 232px square. */
 .industry .face.burner {
-  background-size:2767.568% 3228.829%;
-  background-position:39.43% 66.56%;
+  background-size:2648.276% 3089.655%;
+  background-position:43.52165% 66.04671%;
 }
 
 /* Freight income. Keep the command targets fixed as the rates change. */
