@@ -1734,23 +1734,6 @@ nav {
 .industry #rebuild progress::-webkit-progress-value {background:#ffbf64}
 .industry #rebuild progress::-moz-progress-bar {background:#ffbf64}
 
-#matchHistory {
-  width: min(800px, 90vw);
-  padding: 28px;
-  color: #ffe7b5;
-  background: linear-gradient(130deg,#193248,#0b1827);
-  border: 1px solid #ab8b5e;
-  text-align: left;
-}
-#matchHistory h2 { margin: 0; font: bold 30px Georgia; }
-#historyStatus, #matchList { color: #c2d0da; font: 15px/1.5 Arial; }
-#matchList { max-height: 58vh; overflow: auto; }
-#matchList article { display: flex; justify-content: space-between; align-items:center; gap: 12px; padding: 14px 6px; border-top: 1px solid #ac8b5859; }
-#matchList strong { color: #ffe7b5; font: bold 19px Georgia; }
-#matchHistory button { padding: 8px 12px; background:#102333; color:#ffe7b5; border:1px solid #ac8b58; font: bold 15px Georgia; white-space:nowrap; }
-#matchHistory button:hover { background:#28475c; }
-#closeHistory { float:right; }
-
 /* First Convoy field orders */
 .learnActions {display:grid;grid-template-columns:1fr 1fr;gap:.55vw}
 #lobby .learnActions button {font-size:clamp(13px,1.92vmin,21px);padding:.9em .8em;}
