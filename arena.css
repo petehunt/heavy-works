@@ -1107,7 +1107,7 @@ progress {
   display:grid;grid-template-columns: 1.6fr 1fr;gap:2.1em;margin:1.5em 0;
 }
 #passCard,#teamSlots {min-width:0}
-.chart {position:relative;padding:4px;background:#07141e;border:1px solid var(--brass)}
+.chart {position:relative;width:var(--chart-width);margin-inline:auto;padding:4px;background:#07141e;border:1px solid var(--brass)}
 #passPreview {width:100%;height:auto;display:block}
 .mapKey {flex-wrap:wrap;gap:1em;color:#d5dce0;font: .77em Arial;margin:1.1em 0 1.45em}
 .mapKey strong {margin-right:auto;letter-spacing:.12em;text-transform:uppercase;color:#ffda90}
