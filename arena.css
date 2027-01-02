@@ -1432,8 +1432,11 @@ nav {
 .industry #health{font:bold .85cqw Arial;white-space:nowrap}
 .industry #local{font: .93cqw/1.32 Arial;color:#dbe4ec}
 .industry #portrait {width:8.2cqw;height:8.2cqw;flex:none;align-self:center;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(#ffedc9,#ab926a);border:1px solid #b69c64;color:#14283a;font:2.4cqw Georgia}
-.industry .planIcon{width:100%;aspect-ratio:1;background-image:url(art/workshop.webp);background-size:500% 500%;filter:drop-shadow(0 .15cqw .12cqw #03091680);transform:scale(1.21)}
-.industry #portrait .face {inset:0;width:100%;transform:none;mask:none}
+.industry :is(#commandDeck,#portrait,#workQueue,#selectionGrid,#groups) :is(.face,.planIcon) {
+ position:absolute;inset:0;width:100%;height:100%;transform:none;mask:none;mix-blend-mode:normal;
+ background-image:url(art/portraits.webp);background-size:500% 500%;background-repeat:no-repeat;pointer-events:none;
+}
+.industry #commandDeck button:has(.face),.industry #commandDeck #plans button:has(.planIcon) {background:radial-gradient(#ffedc9,#cfaf7b)}
 .industry #jobs{flex-direction:column;gap:.55cqw;height:auto;border:0;min-width:0;align-items:stretch}
 .industry #jobs #trainingTime{width:100%}
 .industry #fleetPanel:not([hidden]){min-width:0}
@@ -1460,7 +1463,7 @@ nav {
  border-radius:0;border:1px solid #62859a;color:#a0ecda;transform:none;
  background:linear-gradient(145deg,#305169,#12293b 85%);box-shadow:inset 0 0 0 1px #101a21;
 }
-.industry #commandDeck button svg {width:2.07cqw;height:2.07cqw;stroke:currentColor}
+.industry #commandDeck button svg {display:block;width:2.07cqw;height:2.07cqw;stroke:currentColor}
 .industry #commandDeck #orders button span:not(.face){display:none}
 .industry #commandDeck #orders :is(#attack,#cancelOrder,#cancelBuildOrder){color:#ff9877}
 .industry #commandDeck #orders :is(#works,#crew,#buyTruck){color:#ffda91}
@@ -1471,14 +1474,14 @@ nav {
 }
 .industry #commandDeck kbd:empty{display:none}
 .industry #commandDeck #plans button {background:radial-gradient(#c3b494,#736340);display:block}
-.industry #commandDeck #plans .planIcon {transform:scale(1.47);pointer-events:none}
 .industry #commandDeck #cards button{background:#ead3aa}
-.industry #commandDeck #cards .face{inset:0;width:100%;transform:none;mask:none}
+.industry #commandDeck .card.dim .face {opacity:.85;filter:saturate(.54) contrast(1.08)}
 .industry #commandDeck #supportDeck b{font:bold 2.24cqw/1 Georgia}
 .industry #commandDeck button:disabled{filter:grayscale(.85);opacity:.49;cursor:default}
 .industry #commandDeck button:is(:hover,:focus-visible):not(:disabled){outline:2px solid #ffedac;outline-offset:-2px;filter:brightness(1.22)}
 .industry #commandDeck button:is(.autoTrain,.on){outline:2px solid #73efb6;outline-offset:-2px}
-.industry #commandDeck .autoTrain:after{inset:auto auto 0 0;font-size:1cqw}
+.industry #commandDeck .autoTrain:after{inset:auto auto 0 0;font-size:.88cqw}
+.industry #commandDeck [data-role="13"].autoTrain:after{left:auto;right:0}
 .industry #commandTip {
  position:absolute;bottom:calc(100% + 3.5cqw);right:0;z-index:4;width:23cqw;
  color:#e0eaf0;background:#0b192bf5;box-shadow:0 .25cqw .7cqw #0007;
@@ -1545,8 +1548,6 @@ nav {
 #exchange[data-result=gain] {--result:#8fe7c5}
 #exchange[data-result=loss] {--result:#ff9780}
 .industry #portrait svg {width:74%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
-.industry .face:is(.hog,.blimp,.specialist,.burner) {background-image:url(art/vehicles.webp);background-size:3600% 4200%;background-repeat:no-repeat}
-.industry .face.hog {background-position:39.2857% .732%;transform:none}
 .industry header {gap:.6cqw}
 .industry #score {width:16.5cqw;min-width:0}
 .industry #supplies {gap:.68cqw}
@@ -1568,17 +1569,13 @@ nav {
  @keyframes tradeDown {18%{transform:translateY(.6cqw);background:#7b3224;box-shadow:0 0 1.25cqw #fa725566}36%{transform:translateX(-.28cqw)}49%{transform:translateX(.18cqw)}}
 }
 
-.industry .face.blimp {background-position:39.2857% 8.049%;transform:none}
 
 .industry #commandDeck #crew {background:#ead3aa}
-.industry #commandDeck #crew .face,.industry #commandDeck #cards .hog,.industry #selectionGrid :is(.hog,.blimp) {inset:0;width:100%;mask:none;transform:none}
 #warScore > b {display:flex;gap:.3cqw;justify-content:center}
 #warScore b span:first-child {color:#8fe7c5}
 #warScore b span:last-child {color:#ff9c85}
 .industry #commandDeck #supportDeck button {background:#ead3aa}
-.industry .face.specialist {inset:0;width:100%;transform:none;mask:none;background-position:39.51% var(--row);background-size:5400% 6300%}
 
-.industry .face.burner {inset:0;width:100%;transform:none;mask:none}
 .industry #swapSeat {background:#153849;color:#ffdc90;border:1px solid #587887;font:bold .88cqw Arial;white-space:nowrap;padding:.43cqw .65cqw}
 .industry #swapSeat:hover {background:#23546b}
 
@@ -1647,12 +1644,6 @@ nav {
 #warTable button.secured{opacity:1;background:#20463e;border-color:#629e89}
 #warTable button:enabled:hover{background:#366077}
 #economics{white-space:pre-line;font:1cqw/1.6 Arial;color:#f8da9e;margin:1cqw 0}
-/* Firestarter, column 10 row 18. Frame the tanks and nozzle in a 232px square. */
-.industry .face.burner {
-  background-size:2648.276% 3089.655%;
-  background-position:43.52165% 66.04671%;
-}
-
 /* Freight income. Keep the command targets fixed as the rates change. */
 .industry #supplies [data-stock] {display:grid;grid-template-columns:auto 1fr auto;gap:.15cqw .3cqw;width:6.4cqw;margin:0;padding:.25cqw 0;align-items:center;white-space:nowrap}
 .industry #supplies [data-stock=gold] {width:9.3cqw}
@@ -1682,19 +1673,6 @@ nav {
   font:700 clamp(13px,1.7vmin,20px) Arial;
 }
 #lobby:has(#home[hidden]) #menuFullscreen {display:none}
-.industry .face.lastWord {
-  inset: 0;
-  width: 100%;
-  mask: none;
-  transform: none;
-  background: url(art/last-word.webp) no-repeat 28.83065% .53% / 875% 984.375%;
-}
-
-.industry .face.bazooka {
-  inset:0;width:100%;transform:none;mask:none;
-  background:url(art/troops.webp) 35.9% 13.25% / 1300% 866.67% no-repeat;
-}
-.industry .claimIcon {background-image:url(art/claim-icons.webp);background-size:400% 100%}
 .industry #supplies [data-stock=gold]:before {clip-path:polygon(0 46%,25% 14%,70% 7%,100% 37%,88% 82%,46% 98%,6% 79%);background:linear-gradient(145deg,#fff6b2 25%,#ffd542 26% 49%,#e79914 50% 70%,#9d5910 71%)}
 
 /* Control groups sit above the radar. One row per hotkey, including zero. */
