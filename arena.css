@@ -1750,3 +1750,41 @@ nav {
 #matchHistory button { padding: 8px 12px; background:#102333; color:#ffe7b5; border:1px solid #ac8b58; font: bold 15px Georgia; white-space:nowrap; }
 #matchHistory button:hover { background:#28475c; }
 #closeHistory { float:right; }
+
+/* First Convoy field orders */
+.learnActions {display:grid;grid-template-columns:1fr 1fr;gap:.55vw}
+#lobby .learnActions button {font-size:clamp(13px,1.92vmin,21px);padding:.9em .8em;}
+#lobby #fieldSchool {color:#90e4d8}
+#ordersBook {
+  position:absolute;left:1.15cqw;top:1.25cqw;z-index:4;width:clamp(288px,25cqw,460px);
+  background:linear-gradient(120deg,#193246f7,#0a1826fa);border:1px solid #b69963;
+  padding:1.05cqw 1.2cqw .8cqw;box-shadow:0 4px 12px #0005,inset 0 0 0 3px #081827;
+  color:#ffedc4; font:clamp(14px,1.1cqw,20px)/1.38 Arial;
+}
+.lessonHead { display:flex;align-items:center;gap:.8em }
+#lessonIcon {width:3.45em;aspect-ratio:1;flex:none;background:radial-gradient(#ffefc8,#cfa165);border:1px solid #efcb84;position:relative}
+.schoolArt {background-image:url(art/portraits.webp);background-size:500% 500%;position:absolute;inset:0}
+#ordersBook small {font:bold .7em Arial;letter-spacing:.12em;color:#85ddce}
+#ordersBook h2 {font:bold 1.36em/1.12 Georgia;margin:.12em 0 0}
+#ordersBook p {margin:.78em 0;color:#d7e3ec}
+#ordersBook button {background:#294354;color:#fff0c2;border:1px solid #bc9f67;padding:.45em .65em;font:bold .95em Arial}
+#ordersBook button:hover {background:#41667a}
+#ordersBook #lessonHome {margin-left:auto;padding:.08em .23em;font-size:1.35em;line-height:1.2}
+#ordersBook #lessonHome.outside {background:#895522}
+#lessonAction {color:#ffdb88; border-top:1px solid #476071;padding:.72em 0 .25em;font-size:.97em;}
+#lessonAction button+button {margin-left:.75em}
+#lessonAction kbd {display:inline-block;position:static;font:bold .91em Arial;background:#ffda87;color:#142634;border:0;border-radius:2px;padding:2px 5px}
+.lessonSteps {display:flex;gap:4px;margin-top:.75em}
+.lessonSteps i {height:3px;background:#455861;flex:1}
+.lessonSteps .now {background:#ffcd68}
+.lessonSteps .done {background:#78e6d1}
+#lessonPin {pointer-events:none;position:absolute;z-index:2;transform:translate(-50%,calc(-100% - var(--rise)));text-align:center}
+#lessonPin span {background:#0b202ff5;color:#ffe39e;border:1px solid #ffc86c;box-shadow:0 2px 5px #0008;padding:.28em .52em;white-space:nowrap;font:bold clamp(12px,.98cqw,18px) Arial;display:block}
+#lessonPin i {display:block; margin:-.36cqw auto 0; width:1cqw; height:1cqw; border-right:.29cqw solid #ffce65;border-bottom:.29cqw solid #ffce65;transform:rotate(45deg);filter:drop-shadow(1px 1px 1px #131a22)}
+#commandDeck button.lessonHint {outline:3px solid #ffcf69;outline-offset:1px;z-index:2;box-shadow:0 0 14px #ffbc40;}
+@media(prefers-reduced-motion:no-preference){
+ #lessonPin i {animation:schoolBob 1s ease-in-out infinite alternate}
+ @keyframes schoolBob {to {transform:translateY(.44cqw) rotate(45deg)}}
+}
+#lessonPin.sidePin:not([hidden]) {display:flex;flex-direction:row-reverse;align-items:center;gap:.35cqw;transform:translate(var(--rise),-80%)}
+#lessonPin.sidePin i {animation:none;transform:rotate(135deg);margin:0;}
